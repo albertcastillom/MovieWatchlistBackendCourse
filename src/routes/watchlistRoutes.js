@@ -3,12 +3,14 @@ import { addToWatchlist } from "../controllers/watchlistController.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
 import { removeFromWatchlist } from "../controllers/watchlistController.js";
 import { updateWatchlistItem } from "../controllers/watchlistController.js";
+import { validateRequest } from "../middleware/validateRequest.js";
+import { addToWatchlistSchema } from "../validators/watchlistValidators.js";
 
 const router = express.Router();
 
 router.use(authMiddleware);
 
-router.post("/", addToWatchlist);
+router.post("/", validateRequest(addToWatchlistSchema), addToWatchlist);
 router.put("/:id", updateWatchlistItem);
 //{{ baseUrl}}/watchlist/:id
 router.delete("/:id", removeFromWatchlist);
